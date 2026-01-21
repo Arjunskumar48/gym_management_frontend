@@ -1,8 +1,11 @@
 import React from 'react';
-import { Mail, Lock, ArrowRight, Dumbbell } from 'lucide-react';
+import { Mail, Lock, ArrowRight, Dumbbell, Eye, EyeOff } from 'lucide-react';
 import loginHero from '../assets/login_hero.png';
 
+import { useState } from 'react';
+
 const Login: React.FC = () => {
+    const [showPassword, setShowPassword] = useState(false);
     return (
         <div className="flex min-h-screen bg-white">
             {/* Left Side - Hero Section */}
@@ -56,7 +59,6 @@ const Login: React.FC = () => {
                                 </label>
                                 <div className="relative group">
                                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                        <Mail className="h-5 w-5 text-gray-400 group-focus-within:text-primary-500 transition-colors" />
                                     </div>
                                     <input
                                         id="email"
@@ -80,19 +82,30 @@ const Login: React.FC = () => {
                                 </div>
                                 <div className="relative group">
                                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                        <Lock className="h-5 w-5 text-gray-400 group-focus-within:text-primary-500 transition-colors" />
                                     </div>
                                     <input
                                         id="password"
-                                        type="password"
+                                        type={showPassword ? 'text' : 'password'}
                                         autoComplete="current-password"
                                         required
-                                        className="input-field pl-10"
+                                        className="input-field pl-10 pr-10"
                                         placeholder="••••••••"
                                     />
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowPassword(!showPassword)}
+                                        className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 focus:outline-none"
+                                    >
+                                        {showPassword ? (
+                                            <EyeOff className="h-5 w-5" />
+                                        ) : (
+                                            <Eye className="h-5 w-5" />
+                                        )}
+                                    </button>
                                 </div>
                             </div>
                         </div>
+
 
                         <button
                             type="button"
@@ -110,8 +123,8 @@ const Login: React.FC = () => {
                         </p>
                     </form>
                 </div>
-            </div>
-        </div>
+            </div >
+        </div >
     );
 };
 
